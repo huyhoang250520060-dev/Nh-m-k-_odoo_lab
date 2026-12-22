@@ -1,0 +1,25 @@
+# Sensitive configuration
+config/odoo.conf
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+
+# Database and runtime data
+*.dump
+*.sql
+*.sqlite3
+filestore/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

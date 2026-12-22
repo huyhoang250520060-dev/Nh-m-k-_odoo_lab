@@ -1,0 +1,8 @@
+
+[options]
+admin_passwd = CHANGE_THIS_MASTER_PASSWORD
+db_host = db
+db_port = 5432
+db_user = odoo
+db_password = CHANGE_THIS_DB_PASSWORD
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
