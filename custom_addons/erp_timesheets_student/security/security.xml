@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Nhân viên: dùng nhóm có sẵn "User: own timesheets only" của hr_timesheet
+      (chỉ xem/sửa giờ của mình). Không tạo lại.
+      Hai nhóm dưới đây chỉ THÊM quyền đọc. Quyền duyệt sẽ làm bằng method
+      kiểm tra trên server ở MF-03.
+    -->
+    <record id="group_project_approver" model="res.groups">
+        <field name="name">Nhóm K: Quản lý dự án (duyệt giờ)</field>
+        <field name="privilege_id" ref="hr_timesheet.res_groups_privilege_timesheets"/>
+        <field name="sequence">40</field>
+        <field name="implied_ids" eval="[(4, ref('hr_timesheet.group_hr_timesheet_user'))]"/>
+    </record>
+
+    <!-- Nhóm riêng, không gắn privilege để một người có thể vừa duyệt vừa tổng hợp -->
+    <record id="group_reporter" model="res.groups">
+        <field name="name">Nhóm K: Người tổng hợp giờ công</field>
+        <field name="implied_ids" eval="[(4, ref('hr_timesheet.group_hr_timesheet_user'))]"/>
+    </record>
+
+    <record id="rule_line_project_approver" model="ir.rule">
+        <field name="name">Giờ công: quản lý đọc dự án mình phụ trách</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="domain_force">[('project_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_project_approver'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_line_reporter" model="ir.rule">
+        <field name="name">Giờ công: người tổng hợp đọc giờ dự án trong công ty</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="domain_force">[('project_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_reporter'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
