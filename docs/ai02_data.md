@@ -70,24 +70,19 @@ bằng script đã được người duyệt lại (nguồn 3 + duyệt tay) hay
 - Đầu vào: `[501] 25/12 · (không có công việc) · 3,0 giờ · tính phí · "làm tiếp"`
 - Đầu ra: *KHÔNG ĐỦ THÔNG TIN: dòng [501] không có tên công việc và ghi chú không mô tả việc đã làm, không thể viết mô tả cho khách.*
 
-## 5. GPU của cả nhóm
+## 5. GPU máy train
 
 Cách xem: Task Manager → Performance (GPU, Memory, Disk). Máy có card NVIDIA chạy thêm `nvidia-smi`.
 
 | Người | Card | VRAM | RAM | Ổ trống | Ghi chú |
 |---|---|---|---|---|---|
 | Hoàng | GPU 0: Intel UHD Graphics (tích hợp)<br>GPU 1: NVIDIA GeForce RTX 2050 (driver 617.71, CUDA 13.4) | GPU 0: không có VRAM riêng<br>GPU 1: 4 GB | 16 GB | C: 46 GB<br>D: 236 GB | Đã kiểm tra bằng Task Manager và `nvidia-smi`. Train trên GPU 1, lưu model/dữ liệu ở ổ D |
-| Hiếu | | | | | chờ điền |
-| Đức | | | | | chờ điền |
-| Nhân | | | | | chờ điền |
-| Luân | | | | | chờ điền |
 
 Với 4 GB VRAM: fine-tune LoRA được model khoảng 0,5B (fp16) hoặc 1,5B (QLoRA 4-bit); không train được model từ 3B trở lên.
-Nếu có máy nào ≥ 8 GB VRAM thì nên train trên máy đó.
 
 ## 6. Trả lời "Xong khi"
 
 - **Có đủ 500 cặp (100 cặp test) không?** Chưa. Hiện có 0 cặp được người duyệt. Đề xuất cả nhóm cùng làm
   nguồn 1 (≈ 5 giờ/người), hoặc hỏi thầy có chấp nhận dữ liệu sinh bằng script rồi người duyệt lại không.
 - **Train được trên máy nào?** Máy Hoàng (RTX 2050, 4 GB) train được model nhỏ 0,5B–1,5B bằng LoRA.
-  Chờ thông số máy các bạn khác để chọn máy mạnh nhất.
+  **Train trên máy Hoàng** (GPU 1, lưu model và dữ liệu ở ổ D).
