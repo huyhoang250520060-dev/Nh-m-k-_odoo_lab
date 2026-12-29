@@ -76,7 +76,7 @@ Cách xem: Task Manager → Performance (GPU, Memory, Disk). Máy có card NVIDI
 
 | Người | Card | VRAM | RAM | Ổ trống | Ghi chú |
 |---|---|---|---|---|---|
-| Hoàng | NVIDIA GeForce RTX 2050 (driver 617.71, CUDA 13.4) | 4 GB | 16 GB | ~50 GB | Đã kiểm tra bằng `nvidia-smi` |
+| Hoàng | GPU 0: Intel UHD Graphics (tích hợp)<br>GPU 1: NVIDIA GeForce RTX 2050 (driver 617.71, CUDA 13.4) | GPU 0: không có VRAM riêng<br>GPU 1: 4 GB | 16 GB | C: 46 GB<br>D: 236 GB | Đã kiểm tra bằng Task Manager và `nvidia-smi`. Train trên GPU 1, lưu model/dữ liệu ở ổ D |
 | Hiếu | | | | | chờ điền |
 | Đức | | | | | chờ điền |
 | Nhân | | | | | chờ điền |
