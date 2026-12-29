@@ -20,7 +20,7 @@ Người làm: Hoàng · Bản nháp 29/12/2026 · Chưa train gì ở bước n
 |---|---|---|---|---|---|---|
 | 1 | **Nhóm tự viết và duyệt chéo** | Mỗi người ghi giờ giả lập trên Odoo `k_dev` (dự án, công việc demo của KAN-32), viết ghi chú nội bộ; người khác viết mô tả gửi khách; người thứ ba duyệt | Cả nhóm (dữ liệu tự tạo) | Dữ liệu của nhóm, dùng cho môn học (đề xuất CC BY 4.0) | 5 người × 100 = **500 cặp** | train + **test** |
 | 2 | Dữ liệu demo Timesheets của Odoo 19 | Module `hr_timesheet`, cài database có Demo Data | Odoo S.A. | LGPL-3 | Khoảng vài chục dòng giờ, **không có mô tả gửi khách** | chỉ lấy *đầu vào*, mô tả vẫn phải người viết |
-| 3 | Dữ liệu sinh bằng script (đã làm thử) | `scripts/generate_data.py`: ghép mẫu câu theo quy tắc | Tự viết | Của nhóm | 2.000 cặp (đã kiểm tra tự động, 0 lỗi) | **chỉ** làm baseline template hoặc dữ liệu phụ; **không** tính vào 500 cặp, **không** dùng làm test, vì không phải người duyệt |
+| 3 | Dữ liệu sinh bằng script (đã làm thử) | `scripts/generate_data.py`: Script ghép mẫu câu (chưa đưa lên repo) | Tự viết | Của nhóm | Dự kiến 2.000 cặp. | **chỉ** làm baseline template hoặc dữ liệu phụ; **không** tính vào 500 cặp, **không** dùng làm test, vì không phải người duyệt |
 | 4 | Bộ dữ liệu công khai | Tìm trên Hugging Face / Kaggle | — | — | Không tìm thấy bộ "ghi chú giờ công → mô tả gửi khách" tiếng Việt | không dùng |
 
 **Kết luận về số lượng:** hiện có **0 cặp đã được người duyệt**, cần **500 cặp (trong đó 100 cặp test)**.
@@ -29,6 +29,8 @@ Nguồn 1 là nguồn duy nhất đạt yêu cầu "người duyệt".
 **Ước tính công sức:** viết ghi chú + viết mô tả + duyệt mất khoảng 3 phút/cặp → 500 cặp ≈ 25 giờ,
 chia 5 người ≈ **5 giờ/người**. Nếu nhóm không làm được, cần hỏi thầy có chấp nhận dữ liệu sinh
 bằng script đã được người duyệt lại (nguồn 3 + duyệt tay) hay không. **(cần đối chiếu 13.2)**
+
+**Ca khó bắt buộc:** ít nhất 20% số cặp là ca thiếu hoặc mâu thuẫn thông tin (từ 100/500 cặp). Đề xuất giữ tỉ lệ này trong tập test (từ 20/100 cặp).
 
 ## 3. Nội dung cấm đưa cho khách
 
